@@ -5,7 +5,11 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security settings
-SECRET_KEY = os.environ.get("2nhcI+v4/F1dwhzMrtfd+DQknoPRP8pU7Ec/waP0MtunjJ/TluQZ/1vMEFaE6GP6qbY=")
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    from django.core.exceptions import ImproperlyConfigured
+
+    raise ImproperlyConfigured("The SECRET_KEY environment variable is not set.")
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
