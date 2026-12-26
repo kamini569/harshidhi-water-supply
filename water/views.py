@@ -17,9 +17,8 @@ logger = logging.getLogger(__name__)
 # ==========================================
 
 def send_telegram_message(message):
-
-        token = os.environ.get("TELEGRAM_BOT_TOKEN")
-        chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
 
     if not token or not chat_id:
         logger.error("Telegram token or chat ID is missing.")
@@ -40,10 +39,7 @@ def send_telegram_message(message):
 
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
-
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+            result = json.loads(response.read().decode("utf-8"))
 
             if result.get("ok"):
                 logger.info("Telegram notification sent successfully.")
@@ -53,7 +49,6 @@ def send_telegram_message(message):
                 "Telegram API error: %s",
                 result.get("description")
             )
-
             return False
 
     except urllib.error.HTTPError as error:
@@ -97,7 +92,6 @@ def pricing(request):
 # ==========================================
 
 def order(request):
-
     if request.method == "POST":
 
         name = request.POST.get("name", "").strip()
@@ -107,7 +101,6 @@ def order(request):
         qty = request.POST.get("qty", "").strip()
 
         try:
-
             new_order = Order.objects.create(
                 name=name,
                 mobile=mobile,
@@ -145,7 +138,6 @@ def order(request):
 # ==========================================
 
 def contact(request):
-
     if request.method == "POST":
 
         name = request.POST.get("name", "").strip()
@@ -153,7 +145,6 @@ def contact(request):
         message = request.POST.get("message", "").strip()
 
         try:
-
             new_contact = Contact.objects.create(
                 name=name,
                 mobile=mobile,
