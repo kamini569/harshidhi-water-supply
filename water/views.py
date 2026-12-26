@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 def send_telegram_message(message):
 
-    token = os.environ.get("8986387249:AAF23dEdgSPnGdq4EozGuiFBDb3E1sMozxA")
+    token = os.environ.get("8986387249:AAGmPAffZyUn1gpw1nDocZtaIeLu8bDoyjw")
     chat_id = os.environ.get("5980707306")
 
     if not token or not chat_id:
