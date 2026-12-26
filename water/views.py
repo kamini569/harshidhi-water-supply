@@ -20,10 +20,10 @@ def send_telegram_message(message):
         logger.error("Telegram token or chat ID is missing.")
         return False
 
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    url = f"https://api.telegram.org/bot{8986387249:AAF23dEdgSPnGdq4EozGuiFBDb3E1sMozxA}/sendMessage"
 
     data = urllib.parse.urlencode({
-        "chat_id": chat_id,
+        "chat_id": 5980707306,
         "text": message
     }).encode("utf-8")
 
