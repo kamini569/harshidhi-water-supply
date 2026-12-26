@@ -4,11 +4,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Security
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-local-development-only-change-this"
-)
+# Security settings
+SECRET_KEY = os.environ.get("2nhcI+v4/F1dwhzMrtfd+DQknoPRP8pU7Ec/waP0MtunjJ/TluQZ/1vMEFaE6GP6qbY=")
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
@@ -18,7 +15,11 @@ ALLOWED_HOSTS = [
     ".vercel.app",
 ]
 
-# Applications
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
+]
+
+# Installed applications
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -29,6 +30,7 @@ INSTALLED_APPS = [
     "water",
 ]
 
+# Middleware
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -39,8 +41,10 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+# URL configuration
 ROOT_URLCONF = "harshidhi_water_supply.urls"
 
+# Templates
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -57,39 +61,33 @@ TEMPLATES = [
     },
 ]
 
+# WSGI application
 WSGI_APPLICATION = "harshidhi_water_supply.wsgi.application"
 
-# Database
-DATABASE_URL = os.environ.get("DATABASE_URL")
-
-if DATABASE_URL:
-    import dj_database_url
-
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=0,
-        )
+# Database - Existing SQLite
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
-else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-        }
-    }
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = []
 
 # Language and timezone
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "Asia/Kolkata"
+
 USE_I18N = True
+
 USE_TZ = True
 
 # Static files
 STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Default primary key
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
