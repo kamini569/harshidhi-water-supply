@@ -5,7 +5,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security settings
-SECRET_KEY = os.environ.get("2nhcI+v4/F1dwhzMrtfd+DQknoPRP8pU7Ec/waP0MtunjJ/TluQZ/1vMEFaE6GP6qbY=")
+SECRET_KEY = os.environ.get("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY environment variable is not set.")
 
 DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
@@ -41,7 +44,6 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# URL configuration
 ROOT_URLCONF = "harshidhi_water_supply.urls"
 
 # Templates
@@ -61,10 +63,9 @@ TEMPLATES = [
     },
 ]
 
-# WSGI application
 WSGI_APPLICATION = "harshidhi_water_supply.wsgi.application"
 
-# Database - Existing SQLite
+# Database
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -77,16 +78,12 @@ AUTH_PASSWORD_VALIDATORS = []
 
 # Language and timezone
 LANGUAGE_CODE = "en-us"
-
 TIME_ZONE = "Asia/Kolkata"
-
 USE_I18N = True
-
 USE_TZ = True
 
 # Static files
 STATIC_URL = "/static/"
-
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Default primary key
